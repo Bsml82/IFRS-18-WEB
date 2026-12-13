@@ -1,0 +1,398 @@
+/*
+  ============================================================
+  COLOUR THEME — the only place colours are set on this site.
+  ============================================================
+  To change the look of the whole site, change the colour codes
+  below and save the file. Every page uses these names, never a
+  colour code of its own.
+
+  A colour code like #14532d is "red-green-blue" written in
+  hexadecimal. Any colour picker (search "colour picker" online)
+  will give you one. Keep text colours dark on light backgrounds
+  (and light on dark) so the site stays easy to read on a phone.
+*/
+:root {
+  --brand: #14532d;        /* main colour: header, headings, buttons (dark green) */
+  --brand-dark: #0b3a1e;   /* darker shade: footer, hover and focus outlines */
+  --brand-tint: #e9f4ed;   /* very light shade: card and note backgrounds */
+  --background: #ffffff;   /* page background (white) */
+  --text: #1c1f1d;         /* normal body text */
+  --text-muted: #4a5550;   /* smaller, secondary text such as "Source:" lines */
+  --border: #c9d6ce;       /* thin lines around cards and boxes */
+  --on-brand: #ffffff;     /* text that sits on the main colour (white) */
+}
+
+/* ------------------------------------------------------------
+   Everything below uses the colour names above. You do not need
+   to edit anything below to change the colours.
+   ------------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  /* Uses the fonts already on the reader's device, so nothing is downloaded. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+/* A clear outline for people who move around with the keyboard. */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 5px var(--brand-dark);
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--brand);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 2rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+/* Keeps the text a comfortable width on large screens. */
+.container {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+main {
+  flex: 1;
+  padding: 1.5rem 0 3rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.site-title {
+  color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.site-title:hover {
+  color: var(--on-brand);
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  display: inline-block;
+  color: var(--on-brand);
+  text-decoration: none;
+  padding: 0.6rem 0.75rem;
+  min-height: 44px; /* big enough to tap on a phone */
+  border-radius: 6px;
+}
+
+.site-nav a:hover {
+  color: var(--on-brand);
+  background: var(--brand-dark);
+}
+
+/* The link for the page you are on. */
+.site-nav a[aria-current="page"] {
+  background: var(--background);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--brand-dark);
+  color: var(--on-brand);
+  font-size: 0.95rem;
+}
+
+.site-footer .container {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer a {
+  color: var(--on-brand);
+}
+
+/* ---------- Cards, notes and sources ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Two cards side by side on wider screens. */
+@media (min-width: 40rem) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--brand);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.card p {
+  margin: 0 0 0.5rem;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card-label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 0 0 0.25rem;
+}
+
+.note {
+  background: var(--brand-tint);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.note p {
+  margin: 0 0 0.5rem;
+}
+
+.source {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0;
+}
+
+.source a {
+  color: var(--text-muted);
+}
+
+/* ---------- What changes ---------- */
+
+.change-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.change-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+/* ---------- Your dates ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 20rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--background);
+  border: 2px solid var(--brand);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  min-height: 44px;
+}
+
+.result-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* ---------- Checklist ---------- */
+
+.progress {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin: 0.5rem 0;
+}
+
+.progress-bar {
+  height: 0.75rem;
+  background: var(--brand-tint);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.2s ease;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.task {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  background: var(--background);
+}
+
+.task.is-done {
+  background: var(--brand-tint);
+}
+
+.task label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.task input[type="checkbox"] {
+  /* A larger tick box that is easy to tap. */
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.15rem 0 0;
+  flex-shrink: 0;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.task-title {
+  font-weight: 700;
+}
+
+.task.is-done .task-title {
+  text-decoration: line-through;
+}
+
+.task-detail {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.task .source {
+  margin-left: 2.25rem;
+}
+
+.button {
+  font: inherit;
+  font-weight: 700;
+  color: var(--on-brand);
+  background: var(--brand);
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.1rem;
+  min-height: 44px;
+  cursor: pointer;
+  margin-top: 1.5rem;
+}
+
+.button:hover {
+  background: var(--brand-dark);
+}
