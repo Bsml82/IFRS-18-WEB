@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Source from "@/components/Source";
+import ProfitLossDiagram from "@/components/ProfitLossDiagram";
 import type { SourceId } from "@/lib/sources";
 
 export const metadata: Metadata = { title: "What changes" };
@@ -61,9 +62,24 @@ export default function WhatChangesPage() {
       <h1>What changes</h1>
       <p className="lead">The five main changes when you move from IAS 1 to IFRS 18.</p>
 
+      {/* Quick links that jump down to each change. */}
+      <nav aria-label="Jump to a change">
+        <ul className="chips">
+          {CHANGES.map((change, index) => (
+            <li key={change.title}>
+              <a href={`#change-${index + 1}`} className="chip">
+                {index + 1}. {change.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <ProfitLossDiagram />
+
       <ol className="change-list">
         {CHANGES.map((change, index) => (
-          <li key={change.title} className="card">
+          <li key={change.title} id={`change-${index + 1}`} className="card">
             <h2>
               <span className="change-number" aria-hidden="true">
                 {index + 1}

@@ -25,15 +25,20 @@ export default function DatesCalculator() {
         </select>
       </div>
 
+      {/* A two-part bar: the year you restate, then your first IFRS 18 year. */}
+      <div className="year-bar" aria-hidden="true">
+        <div className="year-bar-part is-comparative">
+          <span className="year-bar-label">Restate</span>
+          <span>{comparative.start} – {comparative.end}</span>
+        </div>
+        <div className="year-bar-part is-first">
+          <span className="year-bar-label">First IFRS 18 year</span>
+          <span>{first.start} – {first.end}</span>
+        </div>
+      </div>
+
       {/* aria-live lets screen readers announce the new dates when the month changes. */}
       <div className="card-grid" aria-live="polite">
-        <div className="card">
-          <p className="card-label">Your first IFRS 18 year</p>
-          <p className="result-value">
-            {first.start} to {first.end}
-          </p>
-          <p>Your first annual financial statements under IFRS 18 are for this year.</p>
-        </div>
         <div className="card">
           <p className="card-label">Comparative year to restate</p>
           <p className="result-value">
@@ -43,6 +48,13 @@ export default function DatesCalculator() {
             The prior-year figures shown alongside your first IFRS 18 year are restated under
             IFRS 18.
           </p>
+        </div>
+        <div className="card">
+          <p className="card-label">Your first IFRS 18 year</p>
+          <p className="result-value">
+            {first.start} to {first.end}
+          </p>
+          <p>Your first annual financial statements under IFRS 18 are for this year.</p>
         </div>
       </div>
     </>

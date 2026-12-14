@@ -12,13 +12,13 @@
   (and light on dark) so the site stays easy to read on a phone.
 */
 :root {
-  --brand: #14532d;        /* main colour: header, headings, buttons (dark green) */
-  --brand-dark: #0b3a1e;   /* darker shade: footer, hover and focus outlines */
-  --brand-tint: #e9f4ed;   /* very light shade: card and note backgrounds */
+  --brand: #b51f2a;        /* main colour: header, headings, buttons (JAZBA crimson, Pantone 193 C) */
+  --brand-dark: #771022;   /* darker shade: footer, hover and focus outlines (JAZBA maroon, Pantone 195 C) */
+  --brand-tint: #f3f3f3;   /* very light shade: note and ticked-task backgrounds (light grey) */
   --background: #ffffff;   /* page background (white) */
-  --text: #1c1f1d;         /* normal body text */
-  --text-muted: #4a5550;   /* smaller, secondary text such as "Source:" lines */
-  --border: #c9d6ce;       /* thin lines around cards and boxes */
+  --text: #231f20;         /* normal body text */
+  --text-muted: #636466;   /* smaller, secondary text such as "Source:" lines */
+  --border: #a0a0a0;       /* thin lines around cards and boxes */
   --on-brand: #ffffff;     /* text that sits on the main colour (white) */
 }
 
@@ -26,6 +26,45 @@
    Everything below uses the colour names above. You do not need
    to edit anything below to change the colours.
    ------------------------------------------------------------ */
+
+/* The JAZBA font, Nunito Sans. The font files are stored in the app/fonts
+   folder and served by this site itself, so nothing is downloaded from
+   anywhere else. Licence: app/fonts/NunitoSans-OFL.txt (free to use). */
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("./fonts/NunitoSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("./fonts/NunitoSans-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("./fonts/NunitoSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("./fonts/NunitoSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("./fonts/NunitoSans-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 * {
   box-sizing: border-box;
@@ -40,8 +79,8 @@ body {
 body {
   background: var(--background);
   color: var(--text);
-  /* Uses the fonts already on the reader's device, so nothing is downloaded. */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* JAZBA font first; the others are back-ups if it cannot load. */
+  font-family: "Nunito Sans", "Segoe UI", Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
   display: flex;
@@ -64,7 +103,7 @@ select:focus-visible,
 input:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--background), 0 0 0 5px var(--brand-dark);
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 h1,
@@ -72,6 +111,19 @@ h2,
 h3 {
   color: var(--brand);
   line-height: 1.25;
+}
+
+/* JAZBA style: page and section headlines in heavy capitals;
+   smaller titles (h3) stay in normal case. */
+h1,
+h2 {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+h3 {
+  font-weight: 600;
 }
 
 h1 {
@@ -149,7 +201,7 @@ main {
   text-decoration: none;
   padding: 0.6rem 0.75rem;
   min-height: 44px; /* big enough to tap on a phone */
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .site-nav a:hover {
@@ -207,7 +259,7 @@ main {
   background: var(--background);
   border: 1px solid var(--border);
   border-left: 6px solid var(--brand);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 1rem 1.25rem;
 }
 
@@ -231,7 +283,7 @@ main {
 .note {
   background: var(--brand-tint);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
 }
@@ -292,7 +344,7 @@ select {
   color: var(--text);
   background: var(--background);
   border: 2px solid var(--brand);
-  border-radius: 6px;
+  border-radius: 0;
   padding: 0.6rem 0.75rem;
   min-height: 44px;
 }
@@ -316,7 +368,7 @@ select {
   height: 0.75rem;
   background: var(--brand-tint);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0;
   overflow: hidden;
   margin-bottom: 1.5rem;
 }
@@ -337,7 +389,7 @@ select {
 
 .task {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 0.75rem 1rem;
   background: var(--background);
 }
@@ -386,7 +438,7 @@ select {
   color: var(--on-brand);
   background: var(--brand);
   border: none;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 0.6rem 1.1rem;
   min-height: 44px;
   cursor: pointer;
@@ -395,4 +447,335 @@ select {
 
 .button:hover {
   background: var(--brand-dark);
+}
+
+/* ---------- Home: banner ---------- */
+
+.hero {
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 2rem 1.5rem;
+  border-left: 12px solid var(--brand-dark);
+}
+
+.hero h1 {
+  color: var(--on-brand);
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  margin: 0 0 0.5rem;
+}
+
+.hero-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hero-big {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.hero-actions .button {
+  margin-top: 0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.button-light {
+  background: var(--background);
+  color: var(--brand);
+}
+
+.button-light:hover {
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--on-brand);
+  border: 2px solid var(--on-brand);
+}
+
+.button-outline:hover {
+  background: var(--brand-dark);
+  color: var(--on-brand);
+}
+
+/* ---------- Home: timeline ---------- */
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0.5rem;
+  display: grid;
+  gap: 1rem;
+  position: relative;
+}
+
+.timeline li {
+  display: flex;
+  flex-direction: column;
+  padding-left: 2rem;
+  position: relative;
+}
+
+/* The dot. */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--background);
+  border: 3px solid var(--brand);
+}
+
+/* The line joining the dots. */
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.5rem - 1px);
+  top: 1.3rem;
+  bottom: -1rem;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-key::before {
+  background: var(--brand) !important;
+}
+
+.timeline-date {
+  font-weight: 900;
+  color: var(--brand);
+  font-size: 1.1rem;
+}
+
+/* On wider screens the timeline runs left to right. */
+@media (min-width: 40rem) {
+  .timeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .timeline li {
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+  .timeline li:not(:last-child)::after {
+    left: 1rem;
+    right: -1rem;
+    top: calc(0.8rem - 1px);
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* ---------- Home: big link cards ---------- */
+
+.link-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .link-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 2px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.link-card:hover {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+  color: var(--text);
+}
+
+.link-card-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--brand);
+}
+
+.link-card-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--brand);
+}
+
+/* ---------- What changes: jump links ---------- */
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.chip:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* Leaves room above a change when you jump to it. */
+.change-list > li {
+  scroll-margin-top: 1rem;
+}
+
+/* ---------- What changes: profit or loss diagram ---------- */
+
+.pl-diagram {
+  margin: 0 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+}
+
+.pl-diagram figcaption {
+  margin-bottom: 1rem;
+}
+
+.pl-rows {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pl-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 40rem) {
+  .pl-row {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+.pl-category {
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.pl-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.pl-subtotal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--brand-tint);
+  font-weight: 700;
+}
+
+.pl-subtotal.is-required {
+  border: 2px solid var(--brand);
+  color: var(--brand);
+}
+
+.pl-badge {
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.5rem;
+}
+
+/* ---------- Your dates: year bar ---------- */
+
+.year-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .year-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.year-bar-part {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.year-bar-part.is-comparative {
+  background: var(--brand-tint);
+  color: var(--text);
+  border: 2px dashed var(--brand);
+}
+
+.year-bar-part.is-first {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 2px solid var(--brand);
+}
+
+.year-bar-label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+/* ---------- Checklist: all done ---------- */
+
+.done-note {
+  border: 2px solid var(--brand);
+  color: var(--brand);
+  font-weight: 700;
 }

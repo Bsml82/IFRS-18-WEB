@@ -142,6 +142,10 @@ export default function Checklist() {
         <div className="progress-bar-fill" style={{ width: `${(doneCount / TASKS.length) * 100}%` }} />
       </div>
 
+      {doneCount === TASKS.length && (
+        <p className="note done-note">All eight tasks are ticked. Well done.</p>
+      )}
+
       <ul className="task-list">
         {TASKS.map((task) => {
           const isDone = doneIds.includes(task.id);
