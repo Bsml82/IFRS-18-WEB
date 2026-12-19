@@ -104,22 +104,22 @@ export default function HomePage() {
       <ul className="link-cards">
         <li>
           <Link href="/what-changes" className="link-card">
-            <span className="link-card-number">5</span>
-            <span className="link-card-title">What changes</span>
+            <span className="link-card-meta">5 main changes</span>
+            <span className="link-card-title">What changes →</span>
             <span>The five main changes, in plain words.</span>
           </Link>
         </li>
         <li>
           <Link href="/your-dates" className="link-card">
-            <span className="link-card-number">2</span>
-            <span className="link-card-title">Your dates</span>
+            <span className="link-card-meta">2 key years</span>
+            <span className="link-card-title">Your dates →</span>
             <span>Your first IFRS 18 year and the year to restate.</span>
           </Link>
         </li>
         <li>
           <Link href="/checklist" className="link-card">
-            <span className="link-card-number">8</span>
-            <span className="link-card-title">Checklist</span>
+            <span className="link-card-meta">8 tasks</span>
+            <span className="link-card-title">Checklist →</span>
             <span>Eight transition tasks to tick off.</span>
           </Link>
         </li>

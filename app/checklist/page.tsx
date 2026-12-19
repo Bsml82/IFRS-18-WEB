@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Checklist from "@/components/Checklist";
+import PageNav from "@/components/PageNav";
 
 export const metadata: Metadata = { title: "Checklist" };
 
@@ -17,6 +18,8 @@ export default function ChecklistPage() {
         colleague on another computer will see their own ticks, not yours.
       </p>
       <Checklist />
+
+      <PageNav current="/checklist" />
     </>
   );
 }

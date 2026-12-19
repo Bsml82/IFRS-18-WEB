@@ -63,13 +63,14 @@ All colours are in **one place**: the `:root { ... }` block at the top of
 
 | Name | Used for | Starting colour |
 | --- | --- | --- |
-| `--brand` | Header, headings, buttons, links | dark green `#14532d` |
-| `--brand-dark` | Footer, hover, focus outline | darker green `#0b3a1e` |
-| `--brand-tint` | Light background of notes and ticked tasks | pale green `#e9f4ed` |
+| `--brand` | Header, headings, buttons, links | deep blue `#1d4170` |
+| `--brand-dark` | Footer, hover, focus outline | navy `#12294a` |
+| `--brand-tint` | Light background of notes and ticked tasks | pale blue `#edf3fa` |
+| `--accent` | Gold line under the page you are on in the menu; "Skip to main content" link | warm gold `#f0b429` |
 | `--background` | Page background | white `#ffffff` |
-| `--text` | Normal text | near-black `#231f20` |
-| `--text-muted` | Smaller text such as "Source:" lines | grey `#636466` |
-| `--border` | Thin lines around boxes | grey `#a0a0a0` |
+| `--text` | Normal text | near-black `#1f2328` |
+| `--text-muted` | Smaller text such as "Source:" lines | dark grey `#4a5462` |
+| `--border` | Thin lines around boxes | light grey-blue `#c3cedc` |
 | `--on-brand` | Text that sits on the main colour | white `#ffffff` |
 
 To change the theme, replace a colour code (for example change `#14532d` to `#1e3a8a` for dark
@@ -91,6 +92,8 @@ text on light backgrounds (and light text on dark ones) so the site stays readab
 | `lib/ifrs18-dates.ts` | How the first IFRS 18 year and comparative year are worked out. |
 | `components/SiteHeader.tsx`, `components/SiteFooter.tsx` | Header menu and footer text. |
 | `lib/sources.ts` | The IFRS Foundation web addresses. |
+| `lib/pages.ts` | The list of the four pages, used by the header menu, footer menu and Back/Next buttons. |
+| `components/PageNav.tsx` | The Back and Next buttons at the bottom of each page. |
 | `AGENTS.md` | Notes for AI coding assistants. Next.js re-creates this file when you run `npm run dev`. You can leave it alone. |
 
 ## Publishing on Vercel

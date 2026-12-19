@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import DatesCalculator from "@/components/DatesCalculator";
 import PakistanNote from "@/components/PakistanNote";
 import Source from "@/components/Source";
+import PageNav from "@/components/PageNav";
 
 export const metadata: Metadata = { title: "Your dates" };
 
@@ -46,6 +47,8 @@ export default function YourDatesPage() {
       </ul>
 
       <PakistanNote />
+
+      <PageNav current="/your-dates" />
     </>
   );
 }

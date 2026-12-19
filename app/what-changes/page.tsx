@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Source from "@/components/Source";
 import ProfitLossDiagram from "@/components/ProfitLossDiagram";
 import type { SourceId } from "@/lib/sources";
+import PageNav from "@/components/PageNav";
 
 export const metadata: Metadata = { title: "What changes" };
 
@@ -93,6 +94,8 @@ export default function WhatChangesPage() {
           </li>
         ))}
       </ol>
+
+      <PageNav current="/what-changes" />
     </>
   );
 }

@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-// The four pages in the menu. To rename a menu item, change its "label".
-const PAGES = [
-  { href: "/", label: "Home" },
-  { href: "/what-changes", label: "What changes" },
-  { href: "/your-dates", label: "Your dates" },
-  { href: "/checklist", label: "Checklist" },
-];
+import { PAGES } from "@/lib/pages";
 
 export default function SiteHeader() {
   const currentPath = usePathname();

@@ -12,13 +12,14 @@
   (and light on dark) so the site stays easy to read on a phone.
 */
 :root {
-  --brand: #14532d;        /* main colour: header, headings, buttons (dark green) */
-  --brand-dark: #0b3a1e;   /* darker shade: footer, hover and focus outlines (darker green) */
-  --brand-tint: #e9f4ed;   /* very light shade: note and ticked-task backgrounds (pale green) */
+  --brand: #1d4170;        /* main colour: header, headings, buttons (deep blue) */
+  --brand-dark: #12294a;   /* darker shade: footer, hover and focus outlines (navy) */
+  --brand-tint: #edf3fa;   /* very light shade: note and ticked-task backgrounds (pale blue) */
+  --accent: #f0b429;       /* highlight: marks the page you are on in the menu (warm gold) */
   --background: #ffffff;   /* page background (white) */
-  --text: #231f20;         /* normal body text */
-  --text-muted: #636466;   /* smaller, secondary text such as "Source:" lines */
-  --border: #a0a0a0;       /* thin lines around cards and boxes */
+  --text: #1f2328;         /* normal body text (near-black) */
+  --text-muted: #4a5462;   /* smaller, secondary text such as "Source:" lines (dark grey) */
+  --border: #c3cedc;       /* thin lines around cards and boxes (light grey-blue) */
   --on-brand: #ffffff;     /* text that sits on the main colour (white) */
 }
 
@@ -81,8 +82,8 @@ body {
   color: var(--text);
   /* JAZBA font first; the others are back-ups if it cannot load. */
   font-family: "Nunito Sans", "Segoe UI", Arial, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: 1.125rem;   /* 18px: comfortable on phones and laptops */
+  line-height: 1.65;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -103,7 +104,7 @@ select:focus-visible,
 input:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--background), 0 0 0 5px var(--brand-dark);
-  border-radius: 0;
+  border-radius: 8px;
 }
 
 h1,
@@ -113,13 +114,10 @@ h3 {
   line-height: 1.25;
 }
 
-/* JAZBA style: page and section headlines in heavy capitals;
-   smaller titles (h3) stay in normal case. */
+/* Headings in bold normal case: easier to read than ALL CAPITALS. */
 h1,
 h2 {
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-weight: 800;
 }
 
 h3 {
@@ -127,13 +125,13 @@ h3 {
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: 2rem;
   margin: 0 0 0.75rem;
 }
 
 h2 {
-  font-size: 1.3rem;
-  margin: 2rem 0 0.75rem;
+  font-size: 1.45rem;
+  margin: 2.5rem 0 0.75rem;
 }
 
 h3 {
@@ -201,7 +199,7 @@ main {
   text-decoration: none;
   padding: 0.6rem 0.75rem;
   min-height: 44px; /* big enough to tap on a phone */
-  border-radius: 0;
+  border-radius: 8px;
 }
 
 .site-nav a:hover {
@@ -214,6 +212,7 @@ main {
   background: var(--background);
   color: var(--brand);
   font-weight: 700;
+  box-shadow: inset 0 -4px 0 var(--accent);
 }
 
 /* ---------- Footer ---------- */
@@ -259,7 +258,7 @@ main {
   background: var(--background);
   border: 1px solid var(--border);
   border-left: 6px solid var(--brand);
-  border-radius: 0;
+  border-radius: 8px;
   padding: 1rem 1.25rem;
 }
 
@@ -272,9 +271,7 @@ main {
 }
 
 .card-label {
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-muted);
   margin: 0 0 0.25rem;
@@ -283,7 +280,7 @@ main {
 .note {
   background: var(--brand-tint);
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 8px;
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
 }
@@ -293,7 +290,7 @@ main {
 }
 
 .source {
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   margin: 0.25rem 0 0;
 }
@@ -344,7 +341,7 @@ select {
   color: var(--text);
   background: var(--background);
   border: 2px solid var(--brand);
-  border-radius: 0;
+  border-radius: 8px;
   padding: 0.6rem 0.75rem;
   min-height: 44px;
 }
@@ -368,7 +365,7 @@ select {
   height: 0.75rem;
   background: var(--brand-tint);
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 8px;
   overflow: hidden;
   margin-bottom: 1.5rem;
 }
@@ -389,7 +386,7 @@ select {
 
 .task {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 8px;
   padding: 0.75rem 1rem;
   background: var(--background);
 }
@@ -419,10 +416,6 @@ select {
   font-weight: 700;
 }
 
-.task.is-done .task-title {
-  text-decoration: line-through;
-}
-
 .task-detail {
   display: block;
   margin-top: 0.25rem;
@@ -438,7 +431,7 @@ select {
   color: var(--on-brand);
   background: var(--brand);
   border: none;
-  border-radius: 0;
+  border-radius: 8px;
   padding: 0.6rem 1.1rem;
   min-height: 44px;
   cursor: pointer;
@@ -468,9 +461,7 @@ select {
 }
 
 .hero-kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -618,11 +609,14 @@ select {
   color: var(--text);
 }
 
-.link-card-number {
-  font-size: 2.5rem;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--brand);
+.link-card-meta {
+  align-self: flex-start;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  background: var(--brand-tint);
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
 }
 
 .link-card-title {
@@ -766,10 +760,8 @@ select {
 }
 
 .year-bar-label {
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.8rem;
-  font-weight: 900;
+  font-size: 0.95rem;
+  font-weight: 800;
 }
 
 /* ---------- Checklist: all done ---------- */
@@ -777,5 +769,163 @@ select {
 .done-note {
   border: 2px solid var(--brand);
   color: var(--brand);
+  font-weight: 700;
+}
+
+/* ============================================================
+   Easier reading and getting around
+   ============================================================ */
+
+/* Keeps lines of text to a comfortable reading length on wide screens. */
+main p {
+  max-width: 72ch;
+}
+
+/* "Skip to main content": hidden until a keyboard user presses Tab. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--accent);
+  color: var(--brand-dark);
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Bigger site name in the header. */
+.site-title {
+  font-size: 1.3rem;
+}
+
+/* On phones the menu becomes four even buttons, two per row,
+   instead of links wrapping untidily. */
+@media (max-width: 39.99rem) {
+  .site-header .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .site-nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  .site-nav a {
+    display: block;
+    text-align: center;
+    background: var(--brand-dark);
+  }
+}
+
+/* Gentle lift when hovering over cards you can click. */
+.link-card {
+  border-radius: 8px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.link-card-title {
+  font-size: 1.25rem;
+}
+
+/* Jump-link "chips" on What changes: rounded and easier to tap. */
+.chip {
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font-size: 1rem;
+}
+
+/* A small label, e.g. "Done" next to a ticked checklist task. */
+.tag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 0.85rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* ---------- Back / Next buttons at the bottom of each page ---------- */
+
+.page-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 40rem) {
+  .page-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.page-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.page-nav-link:hover {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+  color: var(--text);
+}
+
+/* The "Next" button stands out more, and sits on the right on wide screens. */
+.page-nav-link.is-next {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+  text-align: right;
+  grid-column: -2;
+}
+
+.page-nav-link.is-next:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: var(--on-brand);
+}
+
+.page-nav-hint {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.page-nav-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* ---------- Footer menu ---------- */
+
+.footer-nav {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  border-bottom: 1px solid var(--brand);
+}
+
+.footer-nav a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  min-height: 44px;
   font-weight: 700;
 }

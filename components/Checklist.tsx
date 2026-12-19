@@ -154,7 +154,11 @@ export default function Checklist() {
               <label>
                 <input type="checkbox" checked={isDone} onChange={() => toggle(task.id)} />
                 <span>
-                  <span className="task-title">{task.title}</span>
+                  <span className="task-title">
+                    {task.title}
+                    {/* A small "Done" label instead of crossing the task out, so it stays easy to read. */}
+                    {isDone && <span className="tag">Done</span>}
+                  </span>
                   <span className="task-detail">{task.detail}</span>
                 </span>
               </label>

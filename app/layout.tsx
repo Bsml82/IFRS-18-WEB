@@ -19,8 +19,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
+        {/* Hidden until you press Tab: lets keyboard users jump past the menu. */}
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <SiteHeader />
-        <main>
+        <main id="main-content">
           <div className="container">{children}</div>
         </main>
         <SiteFooter />
