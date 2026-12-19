@@ -12,9 +12,9 @@
   (and light on dark) so the site stays easy to read on a phone.
 */
 :root {
-  --brand: #6e2c62;        /* main colour: header, headings, buttons (plum) */
-  --brand-dark: #47183f;   /* darker shade: footer, hover and focus outlines (dark plum) */
-  --brand-tint: #f5edf3;   /* very light shade: note and ticked-task backgrounds (pale plum) */
+  --brand: #14532d;        /* main colour: header, headings, buttons (dark green) */
+  --brand-dark: #0b3a1e;   /* darker shade: footer, hover and focus outlines (darker green) */
+  --brand-tint: #e9f4ed;   /* very light shade: note and ticked-task backgrounds (pale green) */
   --background: #ffffff;   /* page background (white) */
   --text: #231f20;         /* normal body text */
   --text-muted: #636466;   /* smaller, secondary text such as "Source:" lines */
