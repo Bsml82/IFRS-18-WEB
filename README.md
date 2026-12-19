@@ -63,13 +63,13 @@ All colours are in **one place**: the `:root { ... }` block at the top of
 
 | Name | Used for | Starting colour |
 | --- | --- | --- |
-| `--brand` | Header, headings, buttons, links | dark green `#14532d` |
-| `--brand-dark` | Footer, hover, focus outline | darker green `#0b3a1e` |
-| `--brand-tint` | Light background of notes and ticked tasks | pale green `#e9f4ed` |
+| `--brand` | Header, headings, buttons, links | plum `#6e2c62` |
+| `--brand-dark` | Footer, hover, focus outline | dark plum `#47183f` |
+| `--brand-tint` | Light background of notes and ticked tasks | pale plum `#f5edf3` |
 | `--background` | Page background | white `#ffffff` |
-| `--text` | Normal text | near-black `#1c1f1d` |
-| `--text-muted` | Smaller text such as "Source:" lines | grey-green `#4a5550` |
-| `--border` | Thin lines around boxes | light grey-green `#c9d6ce` |
+| `--text` | Normal text | near-black `#231f20` |
+| `--text-muted` | Smaller text such as "Source:" lines | grey `#636466` |
+| `--border` | Thin lines around boxes | grey `#a0a0a0` |
 | `--on-brand` | Text that sits on the main colour | white `#ffffff` |
 
 To change the theme, replace a colour code (for example change `#14532d` to `#1e3a8a` for dark
